@@ -3,37 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Поиск LSH</title>
-    <link rel="stylesheet" href="/static/css/style.css?v=28">
+    <title>Поиск</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=30">
 </head>
 <body>
     <div class="page-wrapper">
-
-        <section class="hero-block">
-            <h1 class="hero-title">Локально-чувствительное хеширование</h1>
-        </section>
-
         <div class="workspace-container">
             <main class="main-grid">
                 <section class="card-panel">
+                    <div class="algo-tabs">
+                        <button id="tab-minhash" class="algo-tab active" onclick="switchMode('minhash')">
+                            MinHash
+                        </button>
+                        <button id="tab-rp" class="algo-tab" onclick="switchMode('rp')">
+                            Random Projection
+                        </button>
+                    </div>
+
                     <div id="block-minhash" class="form-field">
                         <label class="field-label" for="query-text">Текст документа для поиска:</label>
-                        <textarea id="query-text" class="input-textarea" rows="4" placeholder="Введите текст для поиска или выберите из базы...">Авиа́ция (через фр. aviation, от лат. avis — «птица») — теория и практика передвижения по воздуху на летательных аппаратах, область человеческой деятельности, охватывающая создание и использование воздушных судов (ВС), необходимые для этого наземную инфраструктуру и специалистов (систему аэродромов и аэропортов, средств обеспечения полётов), а также специализированные области знаний (аэродинамики, механики полёта, аэронавигации).</textarea>
-                        
+                        <textarea id="query-text" class="input-textarea" rows="4" placeholder="Введите текст для поиска или выберите из базы..."></textarea>
+
                         <div class="sliders-grid">
                             <div class="slider-box">
                                 <div class="slider-header">
-                                    <span class="slider-title">Порог Жаккара (s)</span>
+                                    <span class="slider-title">Порог Жаккара</span>
                                     <span id="val-thresh-mh" class="slider-value">0.60</span>
                                 </div>
                                 <input type="range" id="thresh-mh" class="slider-input" min="0.1" max="0.9" step="0.05" value="0.6" oninput="onThreshChange('mh', this.value)">
                             </div>
                             <div class="slider-box">
                                 <div class="slider-header">
-                                    <span class="slider-title">Полосы b / Строки r</span>
-                                    <span id="val-br-mh" class="slider-value">b=16, r=4</span>
+                                    <span class="slider-title">Полосы</span>
+                                    <span id="val-b-mh" class="slider-value">16</span>
                                 </div>
-                                <input type="range" id="bands-mh" class="slider-input" min="4" max="32" step="4" value="16" oninput="onBandsChange(this.value)">
+                                <input type="range" id="bands-mh" class="slider-input" min="4" max="32" step="4" value="16" oninput="onMinHashParamChange()">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span class="slider-title">Строки в полосе</span>
+                                    <span id="val-r-mh" class="slider-value">4</span>
+                                </div>
+                                <input type="range" id="rows-mh" class="slider-input" min="2" max="10" step="1" value="4" oninput="onMinHashParamChange()">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span class="slider-title">Длина шингла</span>
+                                    <span id="val-k-mh" class="slider-value">2</span>
+                                </div>
+                                <input type="range" id="k-mh" class="slider-input" min="1" max="4" step="1" value="2" oninput="onMinHashParamChange()">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="block-rp" class="form-field hidden">
+                        <label class="field-label" for="query-vector">Вектор:</label>
+                        <textarea id="query-vector" class="input-textarea" rows="3" placeholder="Например: 0.12, -0.45, 0.33, ..."></textarea>
+
+                        <div class="sliders-grid">
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span class="slider-title">Порог косинуса</span>
+                                    <span id="val-thresh-rp" class="slider-value">0.60</span>
+                                </div>
+                                <input type="range" id="thresh-rp" class="slider-input" min="0.1" max="0.95" step="0.05" value="0.6" oninput="onThreshChange('rp', this.value)">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span class="slider-title">Хеш-таблицы</span>
+                                    <span id="val-tables-rp" class="slider-value">8</span>
+                                </div>
+                                <input type="range" id="tables-rp" class="slider-input" min="2" max="20" step="2" value="8" oninput="onRPParamChange()">
+                            </div>
+                            <div class="slider-box">
+                                <div class="slider-header">
+                                    <span class="slider-title">Гиперплоскости</span>
+                                    <span id="val-bits-rp" class="slider-value">6</span>
+                                </div>
+                                <input type="range" id="bits-rp" class="slider-input" min="2" max="12" step="1" value="6" oninput="onRPParamChange()">
                             </div>
                         </div>
                     </div>
@@ -60,7 +107,7 @@
                     <span id="metric-time-lsh" class="stat-num blue">0.00 мс</span>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-label">Время</span>
+                    <span class="stat-label">Время перебора</span>
                     <span id="metric-time-exact" class="stat-num">0.00 мс</span>
                 </div>
                 <div class="stat-item">
@@ -78,6 +125,23 @@
             </div>
         </section>
 
+        <section id="viz-card" class="card-panel hidden">
+            <div class="card-header">
+                <h2 class="card-title">Как сработал поиск LSH</h2>
+            </div>
+
+            <div class="viz-grid">
+                <div class="viz-box">
+                    <div id="trace-step-content"></div>
+                </div>
+                <div class="viz-box">
+                    <div class="viz-subtitle">Вероятность попадания в одну корзину</div>
+                    <svg id="scurve-svg" class="scurve-svg" viewBox="0 0 360 200"></svg>
+                    <div id="scurve-hint" class="step-text" style="margin-top:8px; margin-bottom:0;"></div>
+                </div>
+            </div>
+        </section>
+
         <section class="card-panel">
             <div class="card-header">
                 <h2 class="card-title">Сравнение найденных объектов</h2>
@@ -89,7 +153,7 @@
                         Только LSH
                     </button>
                     <button id="view-exact" class="mode-tab" onclick="switchResultsView('exact')">
-                        Только обычный
+                        Только перебор
                     </button>
                 </div>
             </div>
@@ -102,8 +166,7 @@
                         </div>
                         <span id="lsh-badge-info" class="badge-time">0 найдено</span>
                     </div>
-                    <div id="lsh-results-list" class="results-wrapper">
-                    </div>
+                    <div id="lsh-results-list" class="results-wrapper"></div>
                 </div>
 
                 <div id="col-exact" class="results-column">
@@ -113,8 +176,7 @@
                         </div>
                         <span id="exact-badge-info" class="badge-time">0 найдено</span>
                     </div>
-                    <div id="exact-results-list" class="results-wrapper">
-                    </div>
+                    <div id="exact-results-list" class="results-wrapper"></div>
                 </div>
             </div>
         </section>
@@ -124,19 +186,18 @@
         <div class="modal-card">
             <div class="modal-header">
                 <div>
-                    <h3 class="modal-title">База текстовых документов</h3>
+                    <h3 id="modal-title" class="modal-title">База объектов</h3>
                     <span id="modal-subtitle" class="modal-sub">Загрузка...</span>
                 </div>
                 <button class="modal-close-btn" onclick="closeDatabaseModal()">&times;</button>
             </div>
             <div class="modal-search-box">
-                <input type="text" id="db-search-input" class="modal-search-input" placeholder="Фильтр по тексту, теме или идентификатору..." oninput="filterDatabaseDocs(this.value)">
+                <input type="text" id="db-search-input" class="modal-search-input" placeholder="Фильтр по названию или содержимому..." oninput="filterDatabaseDocs(this.value)">
             </div>
-            <div id="modal-docs-list" class="modal-docs-list">
-            </div>
+            <div id="modal-docs-list" class="modal-docs-list"></div>
         </div>
     </div>
 
-    <script src="/static/js/app.js?v=40"></script>
+    <script src="/static/js/app.js?v=50"></script>
 </body>
 </html>

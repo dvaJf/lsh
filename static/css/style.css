@@ -468,3 +468,141 @@ body {
 .hidden {
   display: none !important;
 }
+
+.algo-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.algo-tab {
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.algo-tab.active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 850px) {
+  .viz-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.viz-box {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.viz-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.trace-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+  .trace-chips {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.trace-chip {
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  padding: 5px 6px;
+  border-radius: 4px;
+  color: #374151;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.buckets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.bucket-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 12px;
+}
+
+.bucket-card.has-collision {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.bucket-head {
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.bucket-hash {
+  font-family: Consolas, monospace;
+  color: #4b5563;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+
+.bucket-hits {
+  color: #1d4ed8;
+  font-weight: 500;
+}
+
+.step-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.step-text {
+  font-size: 13px;
+  color: #374151;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.scurve-svg {
+  width: 100%;
+  height: 230px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
